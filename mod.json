@@ -1,0 +1,150 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "version": "v1.1.0",
+    "id": "yourname.lineart",
+    "name": "Line Art Importer",
+    "developer": "yourname",
+    "description": "Turn images and GIFs into optimised line art in the editor.",
+    "dependencies": {
+        "geode.node-ids": ">=v1.24.0"
+    },
+    "settings": {
+        "mode": {
+            "type": "string",
+            "name": "Mode",
+            "description": "auto: pick for me. ink: the picture is already line art. outlines: find the edges in a photo or cartoon.",
+            "default": "auto",
+            "one-of": [
+                "auto",
+                "ink",
+                "outlines"
+            ]
+        },
+        "detail": {
+            "type": "int",
+            "name": "Detail",
+            "description": "Longest side of the traced image, in pixels. More detail means more objects.",
+            "default": 160,
+            "min": 32,
+            "max": 400
+        },
+        "size-blocks": {
+            "type": "int",
+            "name": "Size (blocks)",
+            "description": "Width or height of the art, whichever is longer.",
+            "default": 12,
+            "min": 2,
+            "max": 200
+        },
+        "max-objects": {
+            "type": "int",
+            "name": "Object limit",
+            "description": "Detail is lowered automatically to stay under this.",
+            "default": 8000,
+            "min": 500,
+            "max": 50000
+        },
+        "sensitivity": {
+            "type": "float",
+            "name": "Edge sensitivity",
+            "description": "Outlines mode: higher finds more edges.",
+            "default": 0.5,
+            "min": 0,
+            "max": 1
+        },
+        "fill": {
+            "type": "float",
+            "name": "Dark fill",
+            "description": "Outlines mode: how much of the dark areas to fill black. 0 = lines only. Limited while Color fill is on.",
+            "default": 0.5,
+            "min": 0,
+            "max": 1
+        },
+        "simplify": {
+            "type": "float",
+            "name": "Simplify",
+            "description": "Higher uses fewer, longer lines.",
+            "default": 0.8,
+            "min": 0.3,
+            "max": 3
+        },
+        "line-width": {
+            "type": "float",
+            "name": "Line width",
+            "description": "Thickness multiplier.",
+            "default": 1.0,
+            "min": 0.5,
+            "max": 3
+        },
+        "circles": {
+            "type": "bool",
+            "name": "Use circle objects",
+            "description": "Draw round blobs (eyes, dots, balls) with a single object.",
+            "default": true
+        },
+        "color-fill": {
+            "type": "bool",
+            "name": "Color fill",
+            "description": "Fill flat areas with their own color. Each color gets a free color channel, so you can recolor them all at once.",
+            "default": true
+        },
+        "max-colors": {
+            "type": "int",
+            "name": "Max fill colors",
+            "description": "Fewer colors means fewer objects.",
+            "default": 8,
+            "min": 2,
+            "max": 32
+        },
+        "background": {
+            "type": "bool",
+            "name": "White background",
+            "description": "Place a card behind the art.",
+            "default": true
+        },
+        "line-color": {
+            "type": "int",
+            "name": "Line color channel",
+            "description": "1010 = black.",
+            "default": 1010,
+            "min": 1,
+            "max": 1101
+        },
+        "background-color": {
+            "type": "int",
+            "name": "Background color channel",
+            "description": "1011 = white.",
+            "default": 1011,
+            "min": 1,
+            "max": 1101
+        },
+        "gif-fps": {
+            "type": "int",
+            "name": "GIF FPS",
+            "description": "Animation frame rate.",
+            "default": 8,
+            "min": 1,
+            "max": 20
+        },
+        "gif-max-frames": {
+            "type": "int",
+            "name": "GIF max frames",
+            "description": "Longer GIFs play at a lower frame rate to fit.",
+            "default": 32,
+            "min": 2,
+            "max": 120
+        },
+        "spread-frames": {
+            "type": "bool",
+            "name": "Spread out GIF frames",
+            "description": "On: every stored frame gets its own spot in a grid above the art, so you can edit them one at a time. Off: all stacked in one place.",
+            "default": true
+        }
+    }
+}
